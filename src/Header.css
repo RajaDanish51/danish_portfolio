@@ -1,0 +1,123 @@
+/* ==========================================================
+   Header.css
+   NOTE: .header / .nav / .logo already come from your global
+   App.css — this file adds the "active page" dot indicator
+   under the current nav link, plus the mobile hamburger menu.
+   ========================================================== */
+.nav__link--active {
+  color: var(--accent);
+  opacity: 1;
+  position: relative;
+}
+
+.nav__link--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ==========================================================
+   Mobile hamburger menu
+   ========================================================== */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  z-index: 20;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav__toggle--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav__toggle--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 600px) {
+  .header {
+    position: relative;
+  }
+
+  .header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .about__services li {
+    justify-content: flex-start;
+    /* was: center */
+    text-align: left;
+    width: 100%;
+    max-width: 260px;
+    /* adjust to your longest label */
+    margin: 0 auto;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    /* was: left: 0 — this made it full width */
+    width: 60%;
+    /* half-ish screen, adjust to taste */
+    max-width: 280px;
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--bg-header);
+    background: var(--bg-header);
+    /* explicit solid fill, no transparency */
+    opacity: 1;
+    border: 1px solid var(--border);
+    border-top: none;
+    box-shadow: -6px 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 30;
+  }
+
+  .nav--open {
+    display: flex;
+  }
+
+  .nav__link {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav__link--active::after {
+    left: 20px;
+    bottom: 10px;
+    transform: none;
+  }
+}

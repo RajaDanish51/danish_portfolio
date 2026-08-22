@@ -1,0 +1,335 @@
+/* ==========================================================
+   Projects.css
+   Depends only on the root tokens from styles.css
+   (--bg, --bg-alt, --text, --text-muted, --text-faint,
+    --accent, --accent-dark, --border, --radius, --container)
+   ========================================================== */
+
+.projects-page {
+  overflow-x: hidden;
+}
+
+.projects {
+  padding: 80px 0 100px;
+}
+
+.projects__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.projects__title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.projects__rule {
+  display: inline-block;
+  width: 2px;
+  height: 40px;
+  background: var(--accent);
+  position: relative;
+}
+
+.projects__rule::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* filter tabs */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 50px 0 60px;
+}
+
+.filter-tab {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 9px 20px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.filter-tab--active,
+.filter-tab--active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #101c22;
+}
+
+/* project grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px 60px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.project-card__media {
+  display: flex;
+}
+
+.project-card__info h3 {
+  font-size: 1.3rem;
+  margin: 0 0 16px;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.project-card__tag {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.project-card__info p {
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-size: 0.92rem;
+  margin: 0 0 24px;
+  max-width: 420px;
+}
+
+.project-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.project-btn {
+  border-radius: var(--radius);
+  padding: 12px 22px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  background: var(--accent);
+  color: #101c22;
+  transition: transform 0.15s ease, background 0.2s ease;
+  display: inline-block;
+}
+
+.project-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.project-link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 2px;
+}
+
+/* media card variants */
+.terminal-card {
+  background: #0e1b22;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  width: 100%;
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #d7e2e6;
+}
+
+.terminal-card p {
+  margin: 0;
+}
+
+.code-card .c-fn {
+  color: #7fd6c6;
+}
+.code-card .c-str {
+  color: #f2b866;
+}
+.code-card .c-kw {
+  color: #ff6b52;
+}
+.code-card .c-comment {
+  color: #5f7580;
+}
+
+.poster-card {
+  display: flex;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.poster {
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  background-size: cover;
+  background-position: center;
+}
+
+.poster--1 {
+  background: linear-gradient(160deg, #2a2420, #14100e);
+}
+
+.poster--2 {
+  background: linear-gradient(160deg, #3a3320, #171310);
+}
+
+.saas-card {
+  width: 100%;
+  background: #f4f6f7;
+  color: #17242c;
+  border-radius: var(--radius);
+  padding: 26px 28px 40px;
+}
+
+.saas-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #45535a;
+  margin-bottom: 34px;
+  flex-wrap: wrap;
+}
+
+.saas-logo {
+  color: #2c6fff;
+  font-weight: 800;
+  margin-right: auto;
+}
+
+.saas-btn {
+  background: #2c6fff;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 16px;
+}
+
+.saas-card h4 {
+  font-size: 1.5rem;
+  margin: 0 0 12px;
+  max-width: 260px;
+}
+
+.saas-card p {
+  font-size: 0.85rem;
+  color: #6b7880;
+  margin: 0;
+}
+
+/* view more */
+.projects__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 70px;
+}
+
+.projects__more-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.projects__more-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--text-faint);
+  border-radius: var(--radius);
+  padding: 12px 22px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.projects__more-btn:hover {
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 960px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects__title {
+    font-size: 1.9rem;
+  }
+
+  .filter-tabs {
+    gap: 8px;
+  }
+
+  .filter-tab {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+
+  .project-card__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .project-card__info {
+    text-align: center;
+  }
+
+  .project-card__info p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .project-card__tags {
+    justify-content: center;
+  }
+}
